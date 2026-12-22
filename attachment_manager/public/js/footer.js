@@ -6,7 +6,12 @@ frappe.provide("frappe.ui.form");
 // Core re-shows .form-attachments with an inline style on every refresh, so hide it with a class rule instead.
 document.head.insertAdjacentHTML(
 	"beforeend",
-	"<style>.am-hide-native .form-attachments{display:none!important}</style>"
+	"<style>" +
+		".am-hide-native .form-attachments{display:none!important}" +
+		".form-footer:has(> .am-host){flex-wrap:wrap}" +
+		".form-footer > .am-host{flex:1 1 100%;min-width:0;width:100%}" +
+		".form-footer:has(> .am-host) > .after-save{flex:1 1 100%;min-width:0}" +
+	"</style>"
 );
 
 frappe.ui.form.CustomFormFooter = class extends frappe.ui.form.Footer {
